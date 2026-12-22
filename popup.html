@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Company Connection Helper</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <h1>Connection Helper</h1>
+
+    <label class="field">
+      <span>Target company</span>
+      <input id="company" type="text" placeholder="e.g. Acme Corp" />
+    </label>
+
+    <label class="field">
+      <span>Max requests (N)</span>
+      <input id="limit" type="number" min="1" max="50" value="3" />
+    </label>
+
+    <label class="toggle">
+      <input id="dryRun" type="checkbox" checked />
+      <span>Dry run (highlight &amp; log only, no clicks)</span>
+    </label>
+
+    <label class="toggle">
+      <input id="confirmEach" type="checkbox" checked />
+      <span>Ask before each click</span>
+    </label>
+
+    <div class="actions">
+      <button id="startBtn" class="primary">Start</button>
+      <button id="stopBtn">Stop</button>
+      <button id="resetBtn" class="ghost">Reset</button>
+    </div>
+
+    <div id="status" class="status" role="status" aria-live="polite">
+      Idle
+    </div>
+
+    <div id="summary" class="summary"></div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

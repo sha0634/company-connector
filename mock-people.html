@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mock People Directory</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        font-family: system-ui, -apple-system, sans-serif;
+        background: #f3f4f6;
+        color: #111827;
+      }
+      .container {
+        max-width: 720px;
+        margin: 0 auto;
+      }
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-bottom: 16px;
+      }
+      .banner {
+        background: #dbeafe;
+        color: #1e40af;
+        padding: 10px 14px;
+        border-radius: 8px;
+        margin-bottom: 18px;
+        font-size: 13px;
+      }
+      .list {
+        display: grid;
+        gap: 12px;
+      }
+      .card {
+        background: #fff;
+        border-radius: 10px;
+        padding: 14px 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+      }
+      .meta h2 {
+        margin: 0 0 4px;
+        font-size: 15px;
+      }
+      .meta p {
+        margin: 0;
+        font-size: 13px;
+        color: #4b5563;
+      }
+      button {
+        padding: 8px 14px;
+        border-radius: 999px;
+        border: 1px solid #0a66c2;
+        background: #fff;
+        color: #0a66c2;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      button.primary {
+        background: #0a66c2;
+        color: #fff;
+      }
+      button:disabled {
+        border-color: #9ca3af;
+        color: #6b7280;
+        background: #f3f4f6;
+        cursor: not-allowed;
+      }
+      .pager {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 18px;
+      }
+      dialog {
+        border: none;
+        border-radius: 12px;
+        padding: 20px;
+        max-width: 360px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      }
+      dialog::backdrop {
+        background: rgba(0, 0, 0, 0.4);
+      }
+      .dialog-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+        margin-top: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>Mock People Directory</h1>
+        <span id="pageLabel">Page 1 of 2</span>
+      </div>
+
+      <div class="banner">
+        Safe local test page. Try target company <strong>Acme Corp</strong> with <strong>N = 3</strong> in Dry Run first, then Live mode.
+      </div>
+
+      <div id="peopleList" class="list"></div>
+
+      <div class="pager">
+        <button id="prevBtn">Previous page</button>
+        <button id="nextBtn">Next page</button>
+      </div>
+    </div>
+
+    <dialog id="connectModal" data-modal="connect">
+      <h3>Send connection request?</h3>
+      <p id="modalBody"></p>
+      <div class="dialog-actions">
+        <button id="cancelModalBtn">Cancel</button>
+        <button id="confirmModalBtn" class="primary" data-action="confirm-send">Send</button>
+      </div>
+    </dialog>
+
+    <script src="mock-people.js"></script>
+  </body>
+</html>
